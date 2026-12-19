@@ -1,0 +1,89 @@
+{
+  "name": "Shilanyaas Realtors - Automated 5.0 Star Google Review Engine",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "shilanyaas-review-trigger",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "name": "CRM / Sheet Milestone Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{$json[\"milestone\"]}}",
+              "operation": "equals",
+              "value2": "Handover Completed"
+            }
+          ]
+        }
+      },
+      "name": "Verify Milestone Completed",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "amount": 24,
+        "unit": "hours"
+      },
+      "name": "Wait 24 Hours Post-Handover",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1,
+      "position": [680, 240]
+    },
+    {
+      "parameters": {
+        "url": "https://graph.facebook.com/v20.0/{{$env.WHATSAPP_PHONE_NUMBER_ID}}/messages",
+        "method": "POST",
+        "authentication": "genericCredentialType",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.WHATSAPP_ACCESS_TOKEN}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            { "name": "messaging_product", "value": "whatsapp" },
+            { "name": "to", "value": "={{$json[\"phone\"]}}" },
+            { "name": "type", "value": "text" },
+            {
+              "name": "text",
+              "value": "={{ {\"body\": \"Namaste \" + $json[\"clientName\"] + \", thank you for trusting Shilanyaas Realtors And Developer for your \" + $json[\"service\"] + \" in Lucknow!\\n\\nAs a local Rajajipuram firm built on transparency, your honest feedback helps families find reliable property partners.\\n\\nTap here to share a quick Google review (takes 30 seconds):\\nhttps://maps.google.com/maps?cid=15873738811678070483\\n\\nWarm regards,\\nShilanyaas Realtors And Developer (+91 95174 32732)\"} }}"
+            }
+          ]
+        }
+      },
+      "name": "Send WhatsApp Review Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [920, 240]
+    }
+  ],
+  "connections": {
+    "CRM / Sheet Milestone Webhook": {
+      "main": [[{ "node": "Verify Milestone Completed", "type": "main", "index": 0 }]]
+    },
+    "Verify Milestone Completed": {
+      "main": [[{ "node": "Wait 24 Hours Post-Handover", "type": "main", "index": 0 }], []]
+    },
+    "Wait 24 Hours Post-Handover": {
+      "main": [[{ "node": "Send WhatsApp Review Request", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}
