@@ -1,13 +1,5 @@
 {
-  "cleanUrls": true,
-  "rewrites": [
-    {
-      "source": "/",
-      "destination": "/website/index.html"
-    },
-    {
-      "source": "/:path*",
-      "destination": "/website/:path*"
-    }
-  ]
+  "buildCommand": "node tests/verify-site.js",
+  "outputDirectory": "website",
+  "cleanUrls": true
 }
