@@ -89,7 +89,7 @@ p {
 }
 
 section[id] {
-  scroll-margin-top: 78px;
+  scroll-margin-top: 74px;
 }
 
 .container {
@@ -130,45 +130,45 @@ section[id] {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: 76px;
-  padding-block: 0.4rem;
+  min-height: 68px;
 }
 
 .brand {
   display: inline-flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  text-align: center;
-  gap: 0.2rem;
+  text-align: left;
+  gap: 0.7rem;
   flex-shrink: 0;
   min-width: 0;
 }
 
 .brand-logo {
-  height: 36px;
+  height: 42px;
   width: auto;
   display: block;
   object-fit: contain;
+  flex-shrink: 0;
 }
 
 .brand-text {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
 }
 
 .brand-name {
   font-family: var(--font-serif);
-  font-size: clamp(1.18rem, 2.2vw, 1.38rem);
+  font-size: clamp(1.26rem, 2.4vw, 1.48rem);
   font-weight: 700;
-  line-height: 0.98;
+  line-height: 1;
   color: var(--bg-dark);
 }
 
 .brand-sub {
-  font-size: 0.62rem;
+  font-size: 0.68rem;
   text-transform: uppercase;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.12em;
   color: var(--accent-gold-hover);
   font-weight: 700;
   margin-top: 2px;
@@ -1326,18 +1326,19 @@ section[id] {
 
 .contact-brand-lockup {
   display: inline-flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  text-align: center;
-  gap: 0.3rem;
+  text-align: left;
+  gap: 0.75rem;
   margin-bottom: 1.15rem;
 }
 
 .contact-logo {
-  height: 50px;
+  height: 46px;
   width: auto;
   display: block;
   object-fit: contain;
+  flex-shrink: 0;
 }
 
 .contact-sub {
@@ -1453,18 +1454,19 @@ section[id] {
 
 .footer-brand-lockup {
   display: inline-flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  text-align: center;
-  gap: 0.3rem;
+  text-align: left;
+  gap: 0.75rem;
   margin-bottom: 0.9rem;
 }
 
 .footer-logo {
-  height: 56px;
+  height: 48px;
   width: auto;
   display: block;
   object-fit: contain;
+  flex-shrink: 0;
 }
 
 .footer-brand-text .brand-name {
@@ -1634,11 +1636,11 @@ section[id] {
 
 @media (min-width: 1024px) {
   .header-inner {
-    min-height: 82px;
+    min-height: 74px;
   }
 
   .brand-logo {
-    height: 40px;
+    height: 46px;
   }
 
   .nav-toggle,
