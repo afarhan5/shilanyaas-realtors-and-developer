@@ -18,6 +18,7 @@ async function run() {
     "website/images/turnkey-construction.jpg",
     "website/images/luxury-interior.jpg",
     "website/images/lucknow-plots.jpg",
+    "website/images/shilanyaas-logo.png",
     "automations/01-missed-call-textback.js",
     "automations/02-site-visit-booking-reminders.js",
     "automations/03-buyer-construction-drip.js",
@@ -76,6 +77,7 @@ async function run() {
   assert(html.includes("Rajajipuram, Lucknow · 5.0 ★ Rating"), "Missing clean single-line hero rating badge");
   assert(html.includes("reviews-carousel-stage"), "Missing carousel stage with flanking buttons");
   assert(html.includes('id="office-map"'), "Missing responsive office map container");
+  assert(html.includes("./images/shilanyaas-logo.png"), "Missing custom Shilanyaas logo asset");
   assert(html.includes('href="https://www.upscaledecode.com"'), "Missing Upscale Decode footer link");
   assert(html.includes("copyright-line2"), "Missing second-line copyright span");
   assert(html.includes("footer-contact-list"), "Missing iconized footer contact list");

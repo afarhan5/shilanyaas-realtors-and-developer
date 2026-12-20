@@ -136,31 +136,16 @@ section[id] {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
   flex-shrink: 0;
   min-width: 0;
 }
 
-.brand-text {
-  display: flex;
-  flex-direction: column;
-}
-
-.brand-name {
-  font-family: var(--font-serif);
-  font-size: clamp(1.28rem, 2.5vw, 1.48rem);
-  font-weight: 700;
-  line-height: 1;
-  color: var(--bg-dark);
-}
-
-.brand-sub {
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--accent-gold-hover);
-  font-weight: 700;
-  margin-top: 2px;
+.brand-logo {
+  height: 46px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  filter: contrast(1.08) brightness(0.92);
 }
 
 .main-nav {
@@ -1313,6 +1298,15 @@ section[id] {
   padding: clamp(1.4rem, 3vw, 2.25rem);
 }
 
+.contact-logo {
+  height: 54px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  margin-bottom: 1rem;
+  filter: contrast(1.08) brightness(0.92);
+}
+
 .contact-sub {
   color: var(--text-muted);
 }
@@ -1424,12 +1418,12 @@ section[id] {
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.footer-brand {
-  font-family: var(--font-serif);
-  font-size: 1.55rem;
-  font-weight: 700;
-  color: #ffffff;
-  margin-bottom: 0.65rem;
+.footer-logo {
+  height: 64px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  margin-bottom: 0.85rem;
 }
 
 .site-footer h4 {
@@ -1590,6 +1584,10 @@ section[id] {
 @media (min-width: 1024px) {
   .header-inner {
     min-height: 74px;
+  }
+
+  .brand-logo {
+    height: 52px;
   }
 
   .nav-toggle,
