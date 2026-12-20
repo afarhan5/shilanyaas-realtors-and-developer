@@ -159,16 +159,16 @@ section[id] {
 
 .brand-name {
   font-family: var(--font-serif);
-  font-size: clamp(1.26rem, 2.4vw, 1.48rem);
+  font-size: clamp(1.08rem, 1.8vw, 1.24rem);
   font-weight: 700;
   line-height: 1;
   color: var(--bg-dark);
 }
 
 .brand-sub {
-  font-size: 0.68rem;
+  font-size: 0.58rem;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.11em;
   color: var(--accent-gold-hover);
   font-weight: 700;
   margin-top: 2px;
@@ -1471,12 +1471,12 @@ section[id] {
 
 .footer-brand-text .brand-name {
   color: #ffffff;
-  font-size: 1.48rem;
+  font-size: 1.24rem;
 }
 
 .footer-brand-text .brand-sub {
   color: #f4d68c;
-  font-size: 0.68rem;
+  font-size: 0.6rem;
 }
 
 .site-footer h4 {
