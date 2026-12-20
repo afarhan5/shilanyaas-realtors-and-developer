@@ -89,7 +89,7 @@ p {
 }
 
 section[id] {
-  scroll-margin-top: 67px;
+  scroll-margin-top: 78px;
 }
 
 .container {
@@ -130,22 +130,48 @@ section[id] {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: 66px;
+  min-height: 76px;
+  padding-block: 0.4rem;
 }
 
 .brand {
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
+  text-align: center;
+  gap: 0.2rem;
   flex-shrink: 0;
   min-width: 0;
 }
 
 .brand-logo {
-  height: 46px;
+  height: 36px;
   width: auto;
   display: block;
   object-fit: contain;
-  filter: contrast(1.08) brightness(0.92);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.18rem, 2.2vw, 1.38rem);
+  font-weight: 700;
+  line-height: 0.98;
+  color: var(--bg-dark);
+}
+
+.brand-sub {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: var(--accent-gold-hover);
+  font-weight: 700;
+  margin-top: 2px;
 }
 
 .main-nav {
@@ -1298,13 +1324,20 @@ section[id] {
   padding: clamp(1.4rem, 3vw, 2.25rem);
 }
 
+.contact-brand-lockup {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.3rem;
+  margin-bottom: 1.15rem;
+}
+
 .contact-logo {
-  height: 54px;
+  height: 50px;
   width: auto;
   display: block;
   object-fit: contain;
-  margin-bottom: 1rem;
-  filter: contrast(1.08) brightness(0.92);
 }
 
 .contact-sub {
@@ -1418,12 +1451,30 @@ section[id] {
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+.footer-brand-lockup {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.3rem;
+  margin-bottom: 0.9rem;
+}
+
 .footer-logo {
-  height: 64px;
+  height: 56px;
   width: auto;
   display: block;
   object-fit: contain;
-  margin-bottom: 0.85rem;
+}
+
+.footer-brand-text .brand-name {
+  color: #ffffff;
+  font-size: 1.48rem;
+}
+
+.footer-brand-text .brand-sub {
+  color: #f4d68c;
+  font-size: 0.68rem;
 }
 
 .site-footer h4 {
@@ -1583,11 +1634,11 @@ section[id] {
 
 @media (min-width: 1024px) {
   .header-inner {
-    min-height: 74px;
+    min-height: 82px;
   }
 
   .brand-logo {
-    height: 52px;
+    height: 40px;
   }
 
   .nav-toggle,
